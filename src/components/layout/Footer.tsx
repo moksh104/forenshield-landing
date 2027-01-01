@@ -68,7 +68,7 @@ export function Footer() {
       </div>
       <div className="mx-auto max-w-[1400px] mt-10 pt-6 border-t border-border flex flex-col gap-4 text-xs text-muted-foreground">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="text-muted-foreground">© {new Date().getFullYear()} ForenShield. All rights reserved.</span>
+          <span className="text-muted-foreground" suppressHydrationWarning>© {new Date().getFullYear()} ForenShield. All rights reserved.</span>
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5">
             Made with <Heart className="h-3 w-3 text-danger fill-danger" /> for Cyber Security Learners
           </span>
