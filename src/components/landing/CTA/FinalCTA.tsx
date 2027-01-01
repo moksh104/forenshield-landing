@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/landing/Reveal";
 import { MagneticButton } from "@/components/common/MagneticButton";
-import { Rocket, ArrowRight, Github, User } from "lucide-react";
+import { Download, ArrowRight, Github, User } from "lucide-react";
 
 export function FinalCTA() {
   return (
@@ -51,19 +51,22 @@ export function FinalCTA() {
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3 text-sm text-slate-500 dark:text-slate-400 font-medium mb-3">
                   <div>Platform: <span className="text-slate-900 dark:text-white font-semibold">Android APK</span></div>
                   <div>Version: <span className="text-slate-900 dark:text-white font-semibold">v1.0.0</span></div>
-                  <div>Size: <span className="text-slate-900 dark:text-white font-semibold">48 MB</span></div>
+                  <div>Size: <span className="text-slate-900 dark:text-white font-semibold">63.4 MB</span></div>
                   <div>Requires: <span className="text-slate-900 dark:text-white font-semibold">Android 8.0+</span></div>
                   <div>Price: <span className="text-slate-900 dark:text-white font-semibold">Free</span></div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
                   <MagneticButton
-                    href="#download"
+                    href="https://github.com/moksh104/Website-ForenShield-/releases/download/v1.0.0/app-release.apk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download="app-release.apk"
                     className="!px-8 !py-4 !text-base shadow-sm dark:shadow-[0_0_60px_oklch(0.55_0.22_260/0.6)] w-full sm:w-auto"
                     style={{ animation: "button-glow-shadow 3s ease-in-out infinite" }}
                   >
-                    <Rocket className="h-5 w-5" />
-                    Start Learning Free
+                    <Download className="h-5 w-5" />
+                    Download APK
                     <ArrowRight className="h-4 w-4" />
                   </MagneticButton>
                   <a

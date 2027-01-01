@@ -13,7 +13,7 @@ export function MagneticButton({
   href?: string;
   children: ReactNode;
   className?: string;
-} & React.HTMLAttributes<HTMLAnchorElement>) {
+} & React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   const ref = useRef<HTMLAnchorElement | null>(null);
   const onMove = (e: MouseEvent<HTMLAnchorElement>) => {
     const el = ref.current;
