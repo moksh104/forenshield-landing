@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
 import { MagneticButton } from "@/components/common/MagneticButton";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
@@ -73,12 +73,12 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? "py-2" : "py-5"
+        scrolled ? "py-2" : "py-3 sm:py-5"
       }`}
     >
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
+      <div className="mx-auto max-w-[1400px] px-3 sm:px-8">
         <div
-          className={`flex items-center justify-between gap-6 rounded-2xl px-4 sm:px-6 py-3 transition-all duration-500 ${
+          className={`flex items-center justify-between gap-2 sm:gap-6 rounded-2xl px-3 sm:px-6 py-2.5 sm:py-3 transition-all duration-500 ${
             scrolled
               ? "border border-border shadow-elevated"
               : "border border-transparent"
@@ -140,9 +140,16 @@ export function Navbar() {
             {/* Theme Toggle — positioned on right side just before Download button */}
             <ThemeToggle />
 
-            <MagneticButton href="#download" onClick={(e: MouseEvent<HTMLAnchorElement>) => handleNavClick(e, "#download")}>
-              Download
-              <ArrowRight className="h-3.5 w-3.5" />
+            <MagneticButton
+              href="https://github.com/moksh104/Website-ForenShield-/releases/download/v1.0.0/app-release.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="app-release.apk"
+              className="!px-3.5 sm:!px-5 !py-2 sm:!py-2.5 !text-xs sm:!text-sm whitespace-nowrap"
+            >
+              <Download className="h-3.5 w-3.5 sm:hidden shrink-0" />
+              <span>Download</span>
+              <ArrowRight className="hidden sm:inline h-3.5 w-3.5 shrink-0" />
             </MagneticButton>
           </div>
         </div>
@@ -150,10 +157,10 @@ export function Navbar() {
         {/* Mobile menu */}
         <div
           className={`lg:hidden overflow-hidden transition-all duration-400 ${
-            mobileOpen ? "max-h-60 opacity-100 mt-2" : "max-h-0 opacity-0 mt-0"
+            mobileOpen ? "max-h-80 opacity-100 mt-2" : "max-h-0 opacity-0 mt-0"
           }`}
         >
-          <nav className="flex flex-col gap-1 rounded-2xl bg-card/95 border border-border p-3 shadow-lg">
+          <nav className="flex flex-col gap-1 rounded-2xl bg-card/95 border border-border p-3 shadow-lg backdrop-blur-lg">
             {navLinks.map((l) => {
               const isActive = `#${activeSection}` === l.href;
               return (
@@ -171,6 +178,17 @@ export function Navbar() {
                 </a>
               );
             })}
+            <a
+              href="https://github.com/moksh104/Website-ForenShield-/releases/download/v1.0.0/app-release.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="app-release.apk"
+              onClick={() => setMobileOpen(false)}
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white active:scale-[0.98] transition-transform"
+            >
+              <Download className="h-4 w-4 shrink-0" />
+              Download Android APK (63.4 MB)
+            </a>
           </nav>
         </div>
       </div>

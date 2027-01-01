@@ -35,11 +35,11 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    reportLovableError(error instanceof Error ? error : new Error(String(error)), { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
@@ -79,11 +79,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ForenShield — Learn. Investigate. Defend." },
-      {
-        name: "description",
-        content:
-          "Interactive cybersecurity training and digital investigation platform. Experience realistic cyber attacks, analyze evidence, and solve cybercrime cases.",
-      },
+      { name: "description", content: "Download ForenShield free Android APK — interactive cybersecurity training, live attack simulations, and digital forensics investigation labs." },
+      { name: "keywords", content: "ForenShield, cybersecurity app, Android APK, digital forensics, SOC training, ethical hacking learning app" },
       { name: "theme-color", content: "#0E1116" },
       { property: "og:title", content: "ForenShield — Learn. Investigate. Defend." },
       {
@@ -147,7 +144,7 @@ function RootShell({ children }: { children: ReactNode }) {
         />
         <HeadContent />
       </head>
-      <body>
+      <body className="overflow-x-hidden antialiased">
         {children}
         <Scripts />
       </body>
@@ -160,7 +157,7 @@ function RootComponent() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1500);
+    const timer = setTimeout(() => setLoading(false), 700);
     return () => clearTimeout(timer);
   }, []);
 
@@ -180,7 +177,7 @@ function LoadingScreen() {
     <div
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-background/95 backdrop-blur-xl"
       style={{
-        animation: "loading-fade-out 0.4s ease 1.1s forwards",
+        animation: "loading-fade-out 0.3s ease 0.4s forwards",
       }}
     >
       <div

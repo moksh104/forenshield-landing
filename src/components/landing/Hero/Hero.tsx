@@ -2,7 +2,7 @@ import { useRef, useEffect } from "react";
 import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Reveal } from "@/components/landing/Reveal";
 import { MagneticButton } from "@/components/common/MagneticButton";
-import { ArrowRight, Github, ShieldCheck, Activity, Sparkles } from "lucide-react";
+import { ArrowRight, Download, Github, ShieldCheck, Activity, Sparkles } from "lucide-react";
 import SplitText from "@/components/animations/SplitText";
 import { CountUp } from "@/components/animations/CountUp";
 import { AnimatedGrid } from "@/components/animations/AnimatedGrid/AnimatedGrid";
@@ -50,7 +50,7 @@ export function Hero() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative pt-24 sm:pt-28 lg:pt-32 pb-16 sm:pb-24 px-4 sm:px-8 lg:px-12 bg-background transition-colors duration-300 overflow-hidden"
+      className="relative pt-20 sm:pt-28 lg:pt-32 pb-12 sm:pb-24 px-4 sm:px-8 lg:px-12 bg-background transition-colors duration-300 overflow-x-hidden overflow-y-hidden"
     >
       <AnimatedGrid opacity={0.05} animationDuration={20} className="text-primary" />
       <div className="relative mx-auto max-w-[1400px]">
@@ -88,28 +88,38 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={180}>
-              <p className="mt-6 max-w-[46ch] text-[18px] text-muted-foreground leading-[1.6]">
+              <p className="mt-4 sm:mt-6 max-w-[46ch] text-[15px] sm:text-[18px] text-muted-foreground leading-[1.6]">
                 Analyze real packet captures, disk images, and memory dumps across 20+ investigation scenarios — the same evidence formats used in actual SOC workflows.
               </p>
             </Reveal>
 
             {/* Action Triggers */}
             <Reveal delay={260}>
-              <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
-                <MagneticButton href="#download" className="!px-7 !py-4 !h-[54px] !text-[16px] flex items-center gap-2">
-                  Start Investigating — Free
-                  <ArrowRight className="h-4 w-4" />
+              <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
+                <MagneticButton
+                  href="https://github.com/moksh104/Website-ForenShield-/releases/download/v1.0.0/app-release.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="app-release.apk"
+                  className="!px-7 !py-4 !h-[54px] !text-[15px] sm:!text-[16px] flex items-center justify-center gap-2 w-full sm:w-auto"
+                >
+                  <Download className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+                  Download APK (63.4 MB)
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </MagneticButton>
                 <a
                   href="https://github.com/moksh104/Website-ForenShield-"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2 rounded-xl px-7 py-4 h-[54px] text-[15px] font-semibold text-foreground bg-card border border-border hover:bg-muted hover:border-primary/40 shadow-sm transition-all duration-300"
+                  className="group inline-flex items-center justify-center gap-2 rounded-xl px-7 py-4 h-[54px] text-[15px] font-semibold text-foreground bg-card border border-border hover:bg-muted hover:border-primary/40 shadow-sm transition-all duration-300 w-full sm:w-auto"
                 >
                   <Github className="h-5 w-5 text-muted-foreground group-hover:text-foreground transition-colors" />
                   View Source on GitHub
                 </a>
               </div>
+              <p className="mt-3 text-xs text-muted-foreground sm:hidden text-center">
+                Free Android APK · v1.0.0 · Android 8.0+ · No account required to download
+              </p>
             </Reveal>
           </div>
 
@@ -131,7 +141,7 @@ export function Hero() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 viewport={{ once: true }}
-                className="relative w-full flex items-center justify-center select-none pt-10 pb-10"
+                className="relative w-full flex items-center justify-center select-none pt-4 pb-4 sm:pt-10 sm:pb-10"
               >
                 {/* FLOATING MICRO-CARD 1 (Top Left Incident Alert - positioned clear of URL bar) */}
                 <motion.div

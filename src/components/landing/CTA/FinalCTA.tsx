@@ -4,10 +4,10 @@ import { Download, ArrowRight, Github, User } from "lucide-react";
 
 export function FinalCTA() {
   return (
-    <section id="download" className="relative px-4 sm:px-8 py-24 sm:py-32 scroll-mt-24">
+    <section id="download" className="relative px-4 sm:px-8 py-16 sm:py-28 lg:py-32 scroll-mt-24 overflow-x-hidden">
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50 dark:border-primary/25 dark:bg-[radial-gradient(ellipse_at_top_right,oklch(0.20_0.06_260),oklch(0.10_0.03_260))] p-8 sm:p-12 transition-colors duration-300">
+          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50 dark:border-primary/25 dark:bg-[radial-gradient(ellipse_at_top_right,oklch(0.20_0.06_260),oklch(0.10_0.03_260))] p-6 sm:p-10 lg:p-12 transition-colors duration-300">
             {/* Grid overlay */}
             <div className="absolute inset-0 grid-bg opacity-15 dark:opacity-30 [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_75%)] pointer-events-none" />
             
@@ -48,7 +48,7 @@ export function FinalCTA() {
               </div>
 
               <div className="flex flex-col md:items-end md:justify-center gap-6">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3 text-sm text-slate-500 dark:text-slate-400 font-medium mb-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-2.5 sm:gap-y-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mb-2 w-full md:w-auto">
                   <div>Platform: <span className="text-slate-900 dark:text-white font-semibold">Android APK</span></div>
                   <div>Version: <span className="text-slate-900 dark:text-white font-semibold">v1.0.0</span></div>
                   <div>Size: <span className="text-slate-900 dark:text-white font-semibold">63.4 MB</span></div>
@@ -56,18 +56,18 @@ export function FinalCTA() {
                   <div>Price: <span className="text-slate-900 dark:text-white font-semibold">Free</span></div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full md:w-auto">
                   <MagneticButton
                     href="https://github.com/moksh104/Website-ForenShield-/releases/download/v1.0.0/app-release.apk"
                     target="_blank"
                     rel="noopener noreferrer"
                     download="app-release.apk"
-                    className="!px-8 !py-4 !text-base shadow-sm dark:shadow-[0_0_60px_oklch(0.55_0.22_260/0.6)] w-full sm:w-auto"
+                    className="!px-7 sm:!px-8 !py-4 !h-[54px] !text-[15px] sm:!text-base justify-center shadow-sm dark:shadow-[0_0_60px_oklch(0.55_0.22_260/0.6)] w-full sm:w-auto"
                     style={{ animation: "button-glow-shadow 3s ease-in-out infinite" }}
                   >
-                    <Download className="h-5 w-5" />
+                    <Download className="h-5 w-5 shrink-0" />
                     Download APK
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </MagneticButton>
                   <a
                     href="https://github.com/moksh104/Website-ForenShield-"
@@ -80,9 +80,12 @@ export function FinalCTA() {
                   </a>
                 </div>
 
-                <div className="flex items-center gap-5 text-xs text-slate-500 dark:text-slate-400 font-medium justify-center md:justify-end w-full">
+                <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-5 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium text-center md:text-right justify-center md:justify-end w-full">
                   <span className="flex items-center gap-1.5">
-                    <User className="h-3.5 w-3.5 opacity-70 text-slate-500 dark:text-slate-400" /> No account required
+                    <User className="h-3.5 w-3.5 opacity-70 text-slate-500 dark:text-slate-400 shrink-0" /> No account required to download
+                  </span>
+                  <span className="text-slate-400 dark:text-slate-500">
+                    Android install: Download → Open APK → Allow &ldquo;Install unknown apps&rdquo;
                   </span>
                 </div>
               </div>
