@@ -1,11 +1,26 @@
 import { useState, useRef, useEffect } from "react";
-import { GraduationCap, Play, FlaskConical, Clock, Trophy, ChevronLeft, ChevronRight } from "lucide-react";
+import { GraduationCap, Play, FlaskConical, Bell, Trophy, ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/landing/Reveal";
 import { FadeContent } from "@/components/animations/FadeContent";
 import { ModuleCard } from "./ModuleCard";
 import { ModulePreviewModal } from "./ModulePreviewModal";
 import { MODULE_DETAILS } from "./data";
-import { IllusNetwork, IllusPlay, IllusHacker, IllusDashboard, IllusReports } from "@/components/landing/illustrations";
+
+function ModuleScreenshot({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50/60 to-slate-100 dark:from-slate-900 dark:via-blue-950/30 dark:to-slate-900 px-4 pt-5 pb-3">
+      <div className="relative h-full rounded-[18px] border-[4px] border-neutral-900 bg-white shadow-xl overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          className="h-full w-auto object-contain object-top select-none"
+          draggable={false}
+          loading="lazy"
+        />
+      </div>
+    </div>
+  );
+}
 
 export function PlatformModules() {
   const [previewModule, setPreviewModule] = useState<string | null>(null);
@@ -15,31 +30,56 @@ export function PlatformModules() {
       title: "Cyber Academy",
       desc: "5 structured courses from networking basics to advanced forensics",
       icon: GraduationCap,
-      art: <IllusNetwork />,
+      art: (
+        <ModuleScreenshot
+          src="/images/app/02-cyber-academy.png"
+          alt="ForenShield Cyber Academy course list screenshot"
+        />
+      ),
     },
     {
       title: "Simulation Lab",
       desc: "4 live attack simulations with branching decision paths",
       icon: Play,
-      art: <IllusPlay />,
+      art: (
+        <ModuleScreenshot
+          src="/images/app/03-simulation-lab.png"
+          alt="ForenShield Simulation Lab scenarios screenshot"
+        />
+      ),
     },
     {
       title: "Investigation Lab",
-      desc: "Analyze PCAP files, disk images, and device memory",
+      desc: "Track active cases, solved count, and evidence progress",
       icon: FlaskConical,
-      art: <IllusHacker />,
+      art: (
+        <ModuleScreenshot
+          src="/images/app/04-investigation-overview.png"
+          alt="ForenShield Investigation Lab overview screenshot"
+        />
+      ),
     },
     {
-      title: "Timeline View",
-      desc: "Reconstruct attack sequences with timestamped event correlation",
-      icon: Clock,
-      art: <IllusDashboard />,
+      title: "Activity & Alerts",
+      desc: "Real-time notifications for achievements, weekly reports, and cases",
+      icon: Bell,
+      art: (
+        <ModuleScreenshot
+          src="/images/app/06-notifications.png"
+          alt="ForenShield notifications and activity feed screenshot"
+        />
+      ),
     },
     {
       title: "Mission Control",
       desc: "Track XP, rank progression, and case completion across all modules",
       icon: Trophy,
-      art: <IllusReports />,
+      art: (
+        <ModuleScreenshot
+          src="/images/app/05-mission-control.png"
+          alt="ForenShield Mission Control profile statistics screenshot"
+        />
+      ),
     },
   ];
 

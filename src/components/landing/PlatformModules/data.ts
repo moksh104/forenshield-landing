@@ -38,16 +38,16 @@ export const MODULE_DETAILS: Record<string, ModuleDetail> = {
     ],
     skills: ["Digital Forensics", "Evidence Analysis", "Hash Verification", "Incident Response"],
   },
-  "Timeline View": {
-    overview: "Reconstruct the full attack narrative with an interactive timeline. Filter by event type, zoom into specific time ranges, and correlate network, endpoint, and authentication events.",
+  "Activity & Alerts": {
+    overview: "Stay on top of your learning and investigation activity with real-time updates on unlocked badges, weekly reports, assigned cases, and new courses.",
     features: [
-      "Multi-layer event correlation",
-      "Time-range selection and zoom",
-      "Filter by Network, Endpoint, Auth, Files",
-      "Visual attack progression",
-      "Event detail inspection",
+      "Achievement unlocked notifications",
+      "Weekly security posture report alerts",
+      "New case assignment notifications",
+      "Course unlock announcements",
+      "Anomalous threat alert feed",
     ],
-    skills: ["Attack Reconstruction", "Log Analysis", "Event Correlation", "Threat Hunting"],
+    skills: ["Alert Triage", "Activity Monitoring", "Progress Tracking", "Situational Awareness"],
   },
   "Mission Control": {
     overview: "Track your career progression as a cyber defender. View your rank, manage your current streak, and show off the badges you've earned across all academy lessons and investigations.",
