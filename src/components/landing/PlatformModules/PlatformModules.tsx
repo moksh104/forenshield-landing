@@ -8,16 +8,14 @@ import { MODULE_DETAILS } from "./data";
 
 function ModuleScreenshot({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50/60 to-slate-100 dark:from-slate-900 dark:via-blue-950/30 dark:to-slate-900 px-4 pt-5 pb-3">
-      <div className="relative h-full rounded-[18px] border-[4px] border-neutral-900 bg-white shadow-xl overflow-hidden">
-        <img
-          src={src}
-          alt={alt}
-          className="h-full w-auto object-contain object-top select-none"
-          draggable={false}
-          loading="lazy"
-        />
-      </div>
+    <div className="w-full h-full bg-white overflow-hidden">
+      <img
+        src={src}
+        alt={alt}
+        className="w-full h-full object-cover object-top select-none"
+        draggable={false}
+        loading="lazy"
+      />
     </div>
   );
 }
@@ -193,7 +191,7 @@ export function PlatformModules() {
           >
             {modules.map((m, i) => (
               <div key={i} className="snap-start shrink-0 flex">
-                <FadeContent delay={0.1 + i * 0.1} amount={0.2}>
+                <FadeContent delay={0.1 + i * 0.1} amount={0.2} className="h-full">
                   <ModuleCard {...m} onPreview={() => setPreviewModule(m.title)} />
                 </FadeContent>
               </div>
